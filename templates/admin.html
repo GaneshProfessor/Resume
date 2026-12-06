@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Resume Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+  <!-- HEADER -->
+  <div class="bg-black text-white px-8 py-4 flex justify-between items-center">
+    <div>
+      <h1 class="text-lg font-bold">Resume Click Tracker</h1>
+      <p class="text-xs text-gray-400">Ganesh KS — Admin Dashboard</p>
+    </div>
+    <a href="/" class="text-xs bg-white text-black px-3 py-1 rounded hover:bg-gray-200">← Back to Resume</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="max-w-6xl mx-auto px-6 py-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+
+      <div class="bg-white rounded shadow p-4 text-center">
+        <p class="text-2xl font-bold text-black">{{ total }}</p>
+        <p class="text-xs text-gray-500 mt-1">Total Clicks</p>
+      </div>
+
+      <div class="bg-white rounded shadow p-4 text-center">
+        <p class="text-2xl font-bold text-blue-600">{{ cert_clicks }}</p>
+        <p class="text-xs text-gray-500 mt-1">Certificate Views</p>
+      </div>
+
+      <div class="bg-white rounded shadow p-4 text-center">
+        <p class="text-2xl font-bold text-green-600">{{ github_clicks }}</p>
+        <p class="text-xs text-gray-500 mt-1">GitHub Clicks</p>
+      </div>
+
+      <div class="bg-white rounded shadow p-4 text-center">
+        <p class="text-2xl font-bold text-purple-600">{{ demo_clicks }}</p>
+        <p class="text-xs text-gray-500 mt-1">Live Demo Clicks</p>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white rounded shadow overflow-hidden">
+      <div class="px-6 py-4 border-b flex justify-between items-center">
+        <h2 class="font-bold text-sm">Click Logs</h2>
+        <span class="text-xs text-gray-400">Most recent first</span>
+      </div>
+
+      {% if clicks %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+            <tr>
+              <th class="px-4 py-3 text-left">#</th>
+              <th class="px-4 py-3 text-left">Link</th>
+              <th class="px-4 py-3 text-left">IP Address</th>
+              <th class="px-4 py-3 text-left">Browser / Device</th>
+              <th class="px-4 py-3 text-left">Time</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {% for click in clicks %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 text-gray-400">{{ click[0] }}</td>
+              <td class="px-4 py-3">
+                {% if 'cert' in click[1] %}
+                  <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">📄 {{ click[1] }}</span>
+                {% elif 'github' in click[1] %}
+                  <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded text-xs font-medium">⌥ {{ click[1] }}</span>
+                {% elif 'demo' in click[1] %}
+                  <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-medium">🌐 {{ click[1] }}</span>
+                {% else %}
+                  <span class="text-gray-600">{{ click[1] }}</span>
+                {% endif %}
+              </td>
+              <td class="px-4 py-3 text-gray-600 font-mono">{{ click[2] }}</td>
+              <td class="px-4 py-3 text-gray-500 max-w-xs truncate" title="{{ click[3] }}">{{ click[3][:60] }}...</td>
+              <td class="px-4 py-3 text-gray-500 whitespace-nowrap">{{ click[4] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-16 text-gray-400">
+        <p class="text-4xl mb-3">📭</p>
+        <p class="text-sm">No clicks yet. Share your resume to start tracking!</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- FOOTER -->
+    <p class="text-center text-gray-400 text-xs mt-6">
+      Resume Tracker · Ganesh KS · Powered by Flask + SQLite
+    </p>
+  </div>
+
+</body>
+</html>
